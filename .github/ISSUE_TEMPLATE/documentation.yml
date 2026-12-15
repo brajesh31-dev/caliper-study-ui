@@ -1,0 +1,28 @@
+name: Documentation report
+description: Report a misleading example, missing explanation, or broken link
+title: "[Docs] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional readings. Do not include credentials, private drawings, or personal data.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Paste the exact documentation URL and heading."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or workflow
+      description: "What did you try, and where did you get stuck?"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: "Suggest a specific clarification or show the actual result of the documented command."
+    validations:
+      required: true
