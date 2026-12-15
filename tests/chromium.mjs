@@ -33,6 +33,17 @@ try{
  await act.fill('invalid');assert.equal(await button.isDisabled(),true);
  await act.fill('24.050');assert.match(await jaw.getByRole('status').textContent(),/Within band/);
  assert.equal(await jaw.evaluate(e=>e.value),null);
+ const bed=jaw.locator('.bed');
+ if(proof)await bed.screenshot({path:join(proof,'jaw-preload.png')});
+ const press=await button.boundingBox();
+ await p.mouse.move(press.x+press.width/2,press.y+press.height/2);
+ await p.mouse.down();await p.mouse.move(press.x+press.width/2,press.y+press.height/2+11);
+ assert.equal(await bed.getAttribute('data-press'),'true');
+ assert.equal(await jaw.evaluate(e=>e.value),null);
+ await p.waitForFunction(()=>document.querySelector('caliper-comparator').shadowRoot.querySelector('.pressure').getAnimations().length===0);
+ assert.ok((await jaw.locator('.pressure').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41))<-9);
+ if(proof)await bed.screenshot({path:join(proof,'jaw-pressure-contact.png')});
+ await p.mouse.up();assert.equal(await bed.getAttribute('data-press'),'false');assert.equal(await bed.getAttribute('data-result'),'pass');
  await button.press('Enter');
  const motion=await jaw.evaluate(async e=>{
   const drive=e.shadowRoot.querySelector('.drive');const clamp=drive.getAnimations().find(a=>a.animationName==='seat');
@@ -42,7 +53,10 @@ try{
  });
  assert.ok(Math.abs(motion[0])<.02&&motion[1]>12&&motion[2]<-6&&motion[3]>1.5&&Math.abs(motion[4])<.02,JSON.stringify(motion));
  assert.deepEqual(await jaw.evaluate(e=>e.value),{nominal:24000,actual:24050,tolerance:50,deviation:50,within:true});
- if(proof)await p.screenshot({path:join(proof,'jaw-contact.png'),fullPage:true});
+ if(proof)await bed.screenshot({path:join(proof,'jaw-recoil.png')});
+ await jaw.locator('.drive').evaluate(e=>e.getAnimations().find(a=>a.animationName==='seat')?.finish());
+ assert.equal(await bed.getAttribute('data-result'),'pass');
+ if(proof)await bed.screenshot({path:join(proof,'jaw-settled-result.png')});
  const conv=p.locator('caliper-conversion'),amount=conv.getByRole('textbox',{name:'Input dimension'}),unit=conv.getByRole('combobox',{name:'Input unit'});
  assert.match(await conv.getByRole('status').textContent(),/Exact: 1 in.*1\.0000/);
  await amount.fill('1');assert.match(await conv.getByRole('status').textContent(),/Exact: 5\/127 in.*0\.0394/);
@@ -85,7 +99,8 @@ try{
  assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
  const mr=m.locator('caliper-register');await mr.getByRole('textbox',{name:'Dimension name'}).fill('Touch pin');await mr.getByRole('textbox',{name:'Millimeters'}).fill('2.55');await mr.getByRole('button',{name:'Add dimension'}).tap();
  assert.equal((await mr.evaluate(e=>e.value))[0].id,1);
- if(proof)await m.screenshot({path:join(proof,'gallery-mobile-reduced.png'),fullPage:true});
+ assert.equal(await mj.locator('.bed').getAttribute('data-result'),'fail');
+ if(proof)await mj.locator('.bed').screenshot({path:join(proof,'jaw-mobile-reduced.png')});
  for(const route of extended){
   assert.equal((await m.goto(base+'/'+route+'/')).status(),200);
   const card=m.locator('caliper-'+route);
