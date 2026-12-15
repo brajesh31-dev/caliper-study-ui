@@ -58,7 +58,21 @@ try{
  await reg.getByRole('button',{name:'Undo last change'}).press('Enter');assert.equal((await reg.evaluate(e=>e.value))[0].label,'Pin');
  await reg.getByRole('button',{name:'Remove Pin'}).click();assert.deepEqual(await reg.evaluate(e=>e.value),[]);
  await reg.getByRole('button',{name:'Undo last change'}).click();assert.equal((await reg.evaluate(e=>e.value))[0].id,1);
- for(const [route,tag] of [['comparator','caliper-comparator'],['conversion','caliper-conversion'],['register','caliper-register']]){
+ const extended=['batch-gauge','repeatability','stack-limits','shim-stack','pin-gauge','zero-correction','pattern-spacing'];
+ for(const route of extended){
+   const card=p.locator('caliper-'+route);
+   await card.getByRole('button',{name:'Record result'}).press('Enter');
+   assert.ok(await card.evaluate(e=>e.recorded));
+   assert.ok(await card.locator('svg').evaluate(e=>e.getAnimations({subtree:true}).some(a=>a.animationName==='record')));
+   const before=await card.evaluate(e=>e.recorded);
+   await card.locator('input').first().fill('invalid');
+   assert.equal(await card.evaluate(e=>e.draft),null);
+   assert.equal(await card.getByRole('button',{name:'Record result'}).isDisabled(),true);
+   assert.deepEqual(await card.evaluate(e=>e.recorded),before);
+   await card.getByRole('button',{name:'Reset draft'}).press('Enter');
+   assert.ok(await card.evaluate(e=>e.draft));
+ }
+ for(const [route,tag] of [['comparator','caliper-comparator'],['conversion','caliper-conversion'],['register','caliper-register'],...extended.map(k=>[k,'caliper-'+k])]){
   assert.equal((await p.goto(base+'/'+route+'/')).status(),200);await p.locator(tag).locator('h2').waitFor();
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('main > *')].filter(e=>e.tagName.includes('-')).map(e=>e.localName)),[tag]);
   if(proof)await p.screenshot({path:join(proof,route+'-desktop.png'),fullPage:true});
@@ -72,6 +86,14 @@ try{
  const mr=m.locator('caliper-register');await mr.getByRole('textbox',{name:'Dimension name'}).fill('Touch pin');await mr.getByRole('textbox',{name:'Millimeters'}).fill('2.55');await mr.getByRole('button',{name:'Add dimension'}).tap();
  assert.equal((await mr.evaluate(e=>e.value))[0].id,1);
  if(proof)await m.screenshot({path:join(proof,'gallery-mobile-reduced.png'),fullPage:true});
+ for(const route of extended){
+  assert.equal((await m.goto(base+'/'+route+'/')).status(),200);
+  const card=m.locator('caliper-'+route);
+  await card.getByRole('button',{name:'Record result'}).tap();
+  assert.ok(await card.evaluate(e=>e.recorded));
+  assert.equal(await card.locator('svg').evaluate(e=>e.getAnimations({subtree:true}).some(a=>a.animationName==='record')),false);
+  assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
+ }
  await ctx.close();assert.deepEqual(errors,[]);
- console.log('Chromium verified four built routes, exact math boundaries and register operations, real jaw frames, native keyboard and 390px touch/reduced.');
+ console.log('Chromium verified eleven built routes, exact math boundaries and register operations, real jaw frames, native keyboard and 390px touch/reduced.');
 }finally{await browser.close();server.close()}
