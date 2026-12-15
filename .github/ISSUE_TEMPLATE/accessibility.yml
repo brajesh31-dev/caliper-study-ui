@@ -1,0 +1,28 @@
+name: Accessibility report
+description: Report keyboard, focus, motion, contrast, or announcement problems
+title: "[A11y] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional readings. Do not include credentials, private drawings, or personal data.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Name the instrument, route, browser, operating system, and assistive technology if used."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or workflow
+      description: "List the exact keys or actions and the motion, zoom, or color settings involved."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: "What did you see or hear? What information or operation was not available?"
+    validations:
+      required: true
