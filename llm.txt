@@ -1,6 +1,3 @@
-# Caliper Study UI
-> Three browser-native dimensional bench instruments.
-- [API](docs/API.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Verification](docs/VERIFICATION.md)
-- [Accessibility](ACCESSIBILITY.md)
+# Caliper Study UI documentation
+
+The maintained machine-readable index is [llms.txt](llms.txt). This legacy path is retained for existing links.
