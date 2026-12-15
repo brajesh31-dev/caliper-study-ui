@@ -30,7 +30,7 @@ export class CaliperPinGauge extends Element{
  button:disabled{opacity:.5;cursor:default} :is(button,input):focus-visible{outline:3px solid #ffc879;outline-offset:3px}
  output{display:block;margin-top:.75rem;overflow-wrap:anywhere}.saved{color:#b9d7db}.accent{transform-box:fill-box;transform-origin:center}
  svg.recording .accent{animation:record 440ms ease-out}
- @keyframes record{0%{filter:brightness(1);transform:translateY(0)}30%{filter:brightness(1.38);transform:translateY(-3px)}100%{filter:brightness(1);transform:translateY(0)}}
+ @keyframes record{0%{filter:brightness(1);transform:translateX(-32px)}55%{filter:brightness(1.38);transform:translateX(1px)}100%{filter:brightness(1);transform:none}}
  @media(prefers-reduced-motion:reduce){svg .cursor{transition:none}svg.recording .accent{animation:none}}
  </style><article><small>08 / INSTRUMENT</small><h2>${title}</h2><p>${description}</p>
  <svg viewBox="0 0 360 167" aria-hidden="true"><path d="M16 16h328v135H16Z" fill="none" stroke="#638391"/>
@@ -61,8 +61,7 @@ export class CaliperPinGauge extends Element{
    this.#draft=calculatePinGauge(v);this.#read.value='Draft: '+this.#draft.text;
    this.#form.querySelector('[type=submit]').disabled=false;
    this.#indicator.querySelector('.label').textContent=this.#draft.label;
-   const val=Object.values(this.#draft).find(x=>Number.isFinite(x))??0;
-   this.#indicator.style.setProperty('--travel',Math.min(160,Math.abs(val)%181)+'px');
+   this.#indicator.style.setProperty('--travel',(this.#draft.pin===null?0:Math.min(150,this.#draft.clearance/2+80))+'px');
   }catch(e){
    this.#draft=null;this.#read.value=e.message;
    this.#form.querySelector('[type=submit]').disabled=true;
