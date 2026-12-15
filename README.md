@@ -2,36 +2,64 @@
 
 ![Original brass jaws on a glazed slate-blue drafting grid](docs/hero.svg)
 
-Three working instruments for a dimensional bench: compare an actual measurement against a symmetric tolerance band, convert millimeters to inches or back, and keep an editable register of named dimensions.
+**Ten browser-native instruments for working with dimensions, tolerances, and exact unit conversions.** Move from a single tolerance check to a batch, work through a worst-case stack, or keep an editable register of named dimensions. Brass jaws, glazed slate, and layered drawings communicate what the numbers do; the result is always available as text.
 
-Run `python3 -m http.server 8000` and open `http://localhost:8000/` for the direct gallery. All controls have standalone demos and archives:
+[![Live gallery](https://img.shields.io/badge/GitHub%20Pages-live%20gallery-263e50)](https://brajesh31-dev.github.io/caliper-study-ui/) [![MIT license](https://img.shields.io/badge/license-MIT-b89053)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/brajesh31-dev/caliper-study-ui)](https://github.com/brajesh31-dev/caliper-study-ui/releases)
 
-| Instrument | Standalone demo | Package |
+## Contents
+
+- [🔧 Choose an instrument](#-choose-an-instrument)
+- [⚡ Quick start](#-quick-start)
+- [📦 Install and distribute](#-install-and-distribute)
+- [📐 Measurement rules](#-measurement-rules)
+- [🎛️ Design and accessibility](#-design-and-accessibility)
+- [✅ Verify and contribute](#-verify-and-contribute)
+- [License and credits](#license-and-credits)
+
+## 🔧 Choose an instrument
+
+| Instrument | Useful for | Standalone |
 | --- | --- | --- |
-| Jaw study | [Comparator](comparator/index.html) | `@brajesh31-dev/caliper-study-ui-comparator` |
-| Dual scale | [Conversion](conversion/index.html) | `@brajesh31-dev/caliper-study-ui-conversion` |
-| Dimension register | [Register](register/index.html) | `@brajesh31-dev/caliper-study-ui-register` |
+| Jaw Study | Judging one actual dimension against an inclusive tolerance band | [Comparator](comparator/index.html) |
+| Dual Scale | Seeing the exact fraction and rounded conversion side by side | [Conversion](conversion/index.html) |
+| Dimension Register | Naming, editing, and undoing changes to a short in-memory dimension list | [Register](register/index.html) |
+| Batch Gauge | Counting measurements inside and outside the same tolerance band | [Batch Gauge](batch-gauge/index.html) |
+| Repeatability | Comparing spread and departure from the unrounded mean | [Repeatability](repeatability/index.html) |
+| Stack Limits | Adding nominal lengths and asymmetric worst-case bounds | [Stack Limits](stack-limits/index.html) |
+| Shim Stack | Choosing up to three catalog entries to approach a target lift | [Shim Stack](shim-stack/index.html) |
+| Pin Gauge | Selecting the largest catalog pin that fits the supplied bore dimension | [Pin Gauge](pin-gauge/index.html) |
+| Zero Correction | Applying a signed zero offset to a reading | [Zero Correction](zero-correction/index.html) |
+| Pattern Spacing | Placing equally spaced centers between two explicit edge offsets | [Pattern Spacing](pattern-spacing/index.html) |
 
-Pack any one via `npm pack ./comparator`, `npm pack ./conversion`, or `npm pack ./register` and install its tarball offline; `npm pack .` creates the umbrella. Import the package once before adding its tag.
+## ⚡ Quick start
 
-Read the [API](docs/API.md), [motion architecture](docs/ARCHITECTURE.md), [verification](docs/VERIFICATION.md) and [accessibility notes](ACCESSIBILITY.md). The diagrams are illustrative; this isn't calibration software or a substitute for metrology procedures.
+Run a static server from the checkout and open http://localhost:8000/. No backend or build is required to use the source gallery.
 
-Local candidate only; [release gates](RELEASE.md) distinguish local archives, Pages, and hosted registries. [MIT](LICENSE), Brajesh Kumar.
+```sh
+python3 -m http.server 8000
+```
 
-## Install the published kit
+Start in Jaw Study with nominal `24.000` mm and tolerance `0.050` mm. Enter `24.050` and clamp, then try `24.051`. Only the first is within the band. Use the [hands-on guide](QUICKSTART.md) for four short scenarios, or open the [host integration example](examples/recording/index.html) to see how an application listens to a recorded result.
 
-[Live instruments](https://brajesh31-dev.github.io/caliper-study-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/caliper-study-ui/releases)
+## 📦 Install and distribute
 
-For bundlers, configure the `@brajesh31-dev` scope for `https://npm.pkg.github.com` and authenticate. Install the umbrella `@brajesh31-dev/caliper-study-ui@1.0.0` or choose an independent package from the table. Browser-only pages can use the release archives. Keep registry tokens outside the checkout.
+Caliper Study is a native custom-element library with no runtime package dependencies. Load the umbrella once, or import a single subpath such as `@brajesh31-dev/caliper-study-ui/comparator`. A standalone package is named `@brajesh31-dev/caliper-study-ui-<directory>`. Authenticated GitHub Packages installs, tag-pinned browser delivery, local tarballs, and direct release assets have different verification steps; start with [Install](INSTALL.md). GitHub Pages is the demo host, not a package registry. This repository does not claim a public npm release.
 
-## Extended drafting bench
+## 📐 Measurement rules
 
-| Instrument | Use | Independent package |
-| --- | --- | --- |
-| [Batch Gauge](batch-gauge/README.md) | Sort repeated checks into true pass and fail without rounding the decision. | `@brajesh31-dev/caliper-study-ui-batch-gauge` |
-| [Repeatability](repeatability/README.md) | Find spread, mean, and largest distance from the mean for repeated readings of one feature. | `@brajesh31-dev/caliper-study-ui-repeatability` |
-| [Stack Limits](stack-limits/README.md) | Combine nominal lengths and asymmetric error bounds; this is a worst-case interval, not a statistical prediction. | `@brajesh31-dev/caliper-study-ui-stack-limits` |
-| [Shim Stack](shim-stack/README.md) | Choose up to three distinct shims closest to the desired lift. Ties favor undershoot, then fewer shims. | `@brajesh31-dev/caliper-study-ui-shim-stack` |
-| [Pin Gauge](pin-gauge/README.md) | Choose the largest catalog pin no wider than the measured bore; report the remaining diametral clearance. | `@brajesh31-dev/caliper-study-ui-pin-gauge` |
-| [Zero Correction](zero-correction/README.md) | Subtract a signed zero error from an indicated value. Review the result as a draft and apply only when appropriate. | `@brajesh31-dev/caliper-study-ui-zero-correction` |
-| [Pattern Spacing](pattern-spacing/README.md) | Place equally spaced centers between explicit edge offsets. No center extends past the measured run. | `@brajesh31-dev/caliper-study-ui-pattern-spacing` |
+- Enter decimal text as specified by the individual instrument. Most dimensional inputs are in millimeters and accept up to three decimal places. Conversion supports both directions.
+- Read the exact quantity where available; the display decimal and geometry can be rounded or scaled separately. The comparator uses integer thousandths for pass/fail.
+- Draft and recorded values are different on the seven extended instruments. Invalid drafts and reset do not erase the previous record.
+- Treat the kit as an illustrative calculator, not a calibration certificate, inspection system, or fit guarantee. Read the [worked examples](docs/MEASUREMENT.md) and [limitations](DISCLAIMER.md).
+
+## 🎛️ Design and accessibility
+
+Read the [architecture diagrams](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), and [interaction specification](docs/INTERACTION_SPEC.md). Controls have labeled native inputs and text outcomes. Use [Accessibility](ACCESSIBILITY.md) for keyboard and reduced-motion behavior and [Compatibility](COMPATIBILITY.md) for verification limits.
+
+## ✅ Verify and contribute
+
+The [documentation index](docs/README.md) links the API, integration, troubleshooting, and maintainers' guides. The [verification guide](docs/VERIFICATION.md) covers exact arithmetic, browser behavior, deployed Pages and archive checks. Read [Contributing](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and [Support](SUPPORT.md) before opening an issue. Report vulnerabilities using [Security](SECURITY.md), not a public issue.
+
+## License and credits
+
+Original code and drawings by [Brajesh Kumar](AUTHORS.md), under the [MIT License](LICENSE). See [NOTICE](NOTICE) for distribution credit and [Privacy](PRIVACY.md) for what the components and their host can see.
