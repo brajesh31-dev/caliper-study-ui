@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-pin-gauge",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Pin Gauge by Caliper Study UI",
+  "exports": "./pin-gauge.js",
+  "files": [
+    "pin-gauge.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
