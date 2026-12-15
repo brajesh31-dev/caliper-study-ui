@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-stack-limits",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Stack Limits by Caliper Study UI",
+  "exports": "./stack-limits.js",
+  "files": [
+    "stack-limits.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
