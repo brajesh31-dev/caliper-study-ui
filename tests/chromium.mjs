@@ -143,6 +143,18 @@ try{
   assert.equal(await card.locator('svg').evaluate(e=>e.getAnimations({subtree:true}).some(a=>a.animationName==='record')),false);
   assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
  }
- await ctx.close();assert.deepEqual(errors,[]);
+ await ctx.close();
+ assert.equal((await p.goto(base+'/examples/recording/')).status(),200);
+ const example=p.locator('caliper-batch-gauge'),summary=p.locator('#record');
+ const readings=example.locator('input[name=measurements]');
+ await readings.fill('23.949,23.950,24,24.050,24.051');
+ assert.match(await summary.textContent(),/No batch recorded/);
+ await example.getByRole('button',{name:'Record result'}).press('Enter');
+ assert.equal(await summary.textContent(),'Recorded: 3 within tolerance; 2 outside.');
+ await readings.fill('invalid');
+ assert.equal(await example.getByRole('button',{name:'Record result'}).isDisabled(),true);
+ await example.getByRole('button',{name:'Reset draft'}).press('Enter');
+ assert.equal(await summary.textContent(),'Recorded: 3 within tolerance; 2 outside.');
+ assert.deepEqual(errors,[]);
  console.log('Chromium verified eleven built routes, exact math boundaries and register operations, real jaw frames, native keyboard and 390px touch/reduced.');
 }finally{await browser.close();server.close()}
