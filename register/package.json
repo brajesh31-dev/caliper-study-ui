@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-register",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Dimension register by Caliper Study UI",
+  "exports": "./register.js",
+  "files": [
+    "register.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true
+}
