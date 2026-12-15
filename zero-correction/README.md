@@ -1,7 +1,22 @@
 # Zero Correction
 
-Subtract a signed zero error from an indicated value. Review the result as a draft and apply only when appropriate.
+Subtract a signed zero error from an indicated value.
 
-Open [standalone browser instrument](index.html) via HTTP. Import `./zero-correction.js` and use `<caliper-zero-correction></caliper-zero-correction>`.
+## Try it
 
-Edit the labeled input fields and inspect **Draft**. Activate **Record result** to save the draft in the component and emit a bubbling, composed `caliper-record` event. **Reset draft** restores example inputs without changing the recorded result. Read `draft` or `recorded` for a snapshot, or call `calculateZeroCorrection(inputs)` for a pure result. Inputs use signed millimeters with at most three decimals; invalid inputs are reported and not recorded. Values calculated from the readings are presented to three decimals. No state leaves the browser.
+Serve and open the [standalone instrument](index.html) over HTTP. Reading `24.006 mm`, zero error `-.008 mm` gives `24.014 mm`.
+
+## Use it in a page
+
+```html
+<script type="module" src="./zero-correction.js"></script>
+<caliper-zero-correction></caliper-zero-correction>
+```
+
+The equivalent umbrella subpath is `@brajesh31-dev/caliper-study-ui/zero-correction`. See [Install](../INSTALL.md) for the separate scoped package and browser paths.
+
+## State and validation
+
+Use `calculateZeroCorrection({reading,zero})`. An arithmetically corrected value does not establish calibration.
+
+A valid edit updates the draft. Activate **Record result** to publish a `caliper-record` event. Invalid edits or **Reset draft** leave the saved snapshot intact. Use the [API](../docs/API.md) and [measurement conventions](../docs/MEASUREMENT.md) for precision and limitations. Do not supply confidential measurements to support reports.
