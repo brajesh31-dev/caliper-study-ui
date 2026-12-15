@@ -5,7 +5,8 @@ if(sha!==null&&!/^[0-9a-f]{40}$/.test(sha))throw new Error('Invalid source revis
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist/docs',{recursive:true});
-for(const f of ['index.html','gallery.css','caliper-study-ui.js','LICENSE','NOTICE','README.md','ACCESSIBILITY.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','RELEASE.md','llm.txt','llms.txt','docs/API.md','docs/ARCHITECTURE.md','docs/VERIFICATION.md','docs/hero.svg'])await copyFile(f,'dist/'+f);
+await mkdir('dist/examples/recording',{recursive:true});
+for(const f of ['index.html','gallery.css','caliper-study-ui.js','LICENSE','NOTICE','README.md','ACCESSIBILITY.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','RELEASE.md','llm.txt','llms.txt','docs/API.md','docs/ARCHITECTURE.md','docs/VERIFICATION.md','docs/hero.svg','AUTHORS.md','MAINTAINERS.md','CODE_OF_CONDUCT.md','SUPPORT.md','PRIVACY.md','DISCLAIMER.md','COMPATIBILITY.md','INSTALL.md','QUICKSTART.md','docs/README.md','docs/MEASUREMENT.md','docs/TROUBLESHOOTING.md','docs/DESIGN_SYSTEM.md','docs/INTERACTION_SPEC.md','docs/ASSET_PIPELINE.md','docs/DEPENDENCY_POLICY.md','docs/PROJECT-CHECKLIST.md','examples/recording/index.html'])await copyFile(f,'dist/'+f);
 for(const d of controls){
   await mkdir('dist/'+d);
   for(const f of ['index.html',d+'.js','README.md','LICENSE'])await copyFile(d+'/'+f,'dist/'+d+'/'+f);
