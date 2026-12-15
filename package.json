@@ -1,0 +1,43 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Brass and glazed slate drafting controls for dimensional data.",
+  "exports": {
+    ".": "./caliper-study-ui.js",
+    "./comparator": "./comparator/comparator.js",
+    "./conversion": "./conversion/conversion.js",
+    "./register": "./register/register.js"
+  },
+  "files": [
+    "caliper-study-ui.js",
+    "comparator/comparator.js",
+    "conversion/conversion.js",
+    "register/register.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/package.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/caliper-study-ui/",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
