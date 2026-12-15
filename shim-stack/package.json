@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-shim-stack",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Shim Stack by Caliper Study UI",
+  "exports": "./shim-stack.js",
+  "files": [
+    "shim-stack.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
