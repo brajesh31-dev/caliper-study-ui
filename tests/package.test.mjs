@@ -4,7 +4,8 @@ import {mkdtempSync,mkdirSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
-for(const [dir,tags] of [['comparator',['caliper-comparator']],['conversion',['caliper-conversion']],['register',['caliper-register']],['.',['caliper-comparator','caliper-conversion','caliper-register']]]){
+const slugs=["comparator", "conversion", "register", "batch-gauge", "repeatability", "stack-limits", "shim-stack", "pin-gauge", "zero-correction", "pattern-spacing"];
+for(const [dir,tags] of [...slugs.map(s=>[s,['caliper-'+s]]),['.',slugs.map(s=>'caliper-'+s)]]){
  test(dir+' installs offline and registers only its intended elements',()=>{
   const t=mkdtempSync(join(tmpdir(),'caliper-consumer-'));
   try{
@@ -20,5 +21,6 @@ for(const [dir,tags] of [['comparator',['caliper-comparator']],['conversion',['c
  })
 }
 test('gallery and standalone demos have source targets',()=>{
+ for(const slug of slugs){assert.ok(readFileSync('index.html','utf8').includes('<caliper-'+slug+'>'));assert.ok(readFileSync(slug+'/index.html','utf8').includes('./'+slug+'.js'));}
  for(const [file,tag] of [['index.html','<caliper-comparator>'],['comparator/index.html','./comparator.js'],['conversion/index.html','./conversion.js'],['register/index.html','./register.js'],['llms.txt','docs/API.md']])assert.ok(readFileSync(file,'utf8').includes(tag));
 });
