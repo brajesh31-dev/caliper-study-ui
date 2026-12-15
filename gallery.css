@@ -5,3 +5,11 @@ h1{font:normal clamp(3rem,8.8vw,7.1rem)/.91 Georgia,serif;letter-spacing:-.05em;
 .series{font:700 .75rem ui-monospace,monospace;letter-spacing:.15em;color:#f2ca90}a{color:#f2ca90;text-underline-offset:.18em}a:focus-visible{outline:2px solid #ffe0aa;outline-offset:3px}
 nav{margin-bottom:1rem}.demos{display:flex;flex-wrap:wrap;gap:.45rem 1.5rem;list-style:none;padding:0;margin:.8rem 0 1.4rem}
 .secondary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.9rem;align-items:start}footer{padding:1.3rem 0;font-size:.9rem}
+
+/* Quiet layout: the bench hardware is the first focal point. */
+:root{background:#101b22;color:#eee6d4}
+body{background:radial-gradient(ellipse at 28% 2%,#2b414c,transparent 52%),linear-gradient(120deg,#1b2932,#101b22 70%);}
+main{max-width:65rem}
+header{padding:.9rem 0 1.45rem;border-top-color:#718184}
+h1{font-size:clamp(2.65rem,6.2vw,5.05rem);margin:.35rem 0 .65rem}
+header p:last-child{font-size:clamp(1rem,2.15vw,1.18rem);max-width:38rem}
