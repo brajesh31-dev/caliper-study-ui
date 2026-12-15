@@ -3,13 +3,13 @@
 | You want to… | Use |
 | --- | --- |
 | Try all instruments | [Hosted gallery](https://brajesh31-dev.github.io/caliper-study-ui/) |
-| Self-host one instrument | The named browser ZIP in the [GitHub release](https://github.com/brajesh31-dev/caliper-study-ui/releases/tag/v1.0.0) |
+| Self-host one instrument | The source ZIP in the [GitHub release](https://github.com/brajesh31-dev/caliper-study-ui/releases/tag/v1.0.0) |
 | Bundle the full kit or one subpath | The umbrella GitHub Package, pinned to a version |
 | Review an install without a registry | A local `npm pack` tarball in a disposable project |
 
 ## Browser modules
 
-Keep the relative paths when unpacking an archive. Serve over HTTP and use a module script, rather than double-clicking an HTML file. For example, if you copy the comparator directory beside your page:
+Unpack the source ZIP and serve its project root, then open the standalone instrument route. Keep the relative paths. Serve over HTTP and use a module script, rather than double-clicking an HTML file. For example, if you copy the comparator directory beside your page:
 
 ```html
 <script type="module" src="./comparator/comparator.js"></script>
