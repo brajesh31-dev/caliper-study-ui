@@ -10,5 +10,12 @@ updates:
       - /comparator
       - /conversion
       - /register
+      - /batch-gauge
+      - /repeatability
+      - /stack-limits
+      - /shim-stack
+      - /pin-gauge
+      - /zero-correction
+      - /pattern-spacing
     schedule:
       interval: weekly
