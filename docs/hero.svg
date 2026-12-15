@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title note">
+<title id="title">Caliper Study UI</title><desc id="note">Brass jaws against a dark blue drafting grid beside the title Caliper Study UI.</desc>
+<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0v19" fill="none" stroke="#6b95af" stroke-width=".6"/></pattern><pattern id="ticks" width="36" height="26" patternUnits="userSpaceOnUse"><path d="M0 0v19m9-19v10m9-10v10m9-10v10" stroke="#b9d2d8" fill="none"/></pattern><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#f4d294"/><stop offset=".54" stop-color="#b88549"/><stop offset="1" stop-color="#805029"/></linearGradient></defs>
+<path fill="#123148" d="M0 0h1000v380H0Z"/><path fill="url(#grid)" opacity=".65" d="M393 25h570v330H393Z"/>
+<path fill="#345970" stroke="#91abaf" d="M420 126h516v65H420Z"/><path fill="url(#ticks)" d="M428 155h502v24H428Z"/>
+<path fill="url(#brass)" stroke="#f2c983" d="M432 106h66v150h-35v-47h-31Zm296 0h81v108h-36v42h-45Z"/>
+<path fill="#203647" stroke="#d1ab71" d="M741 121h55v65h-55Z"/><path d="M751 134h35m-35 10h35m-35 10h29m-29 10h35" stroke="#9fb9bf"/>
+<path fill="#6ea6bb" stroke="#b5d2d5" d="M498 218h230v25H498Z"/><path d="M486 282h340" stroke="#aac5ce" stroke-dasharray="3 4"/><path fill="#77b1a6" d="M588 277h116v10H588Z"/><circle fill="#f2c983" cx="666" cy="282" r="7"/>
+<g fill="#f3e5c9" font-family="Georgia,serif" font-size="68"><text x="45" y="164">Caliper</text><text x="45" y="239">Study UI</text></g>
+<g fill="#f2c983" font-family="monospace" letter-spacing="3" font-size="15"><text x="47" y="85">DRAFTING BENCH 01</text><text x="47" y="305">COMPARE / CONVERT / RECORD</text></g>
+</svg>
