@@ -1,6 +1,13 @@
 # Caliper Study UI
-> Three browser-native dimensional bench instruments.
+
+> Ten independent native web instruments for exact unit conversion, dimensional comparisons, named measurements, and drawing-based calculation studies. Runtime modules have no package dependencies. The numbers and drawings are illustrative, not calibration or inspection evidence.
+
+- [Documentation index](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [Install](INSTALL.md)
 - [API](docs/API.md)
+- [Measurement conventions](docs/MEASUREMENT.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Verification](docs/VERIFICATION.md)
 - [Accessibility](ACCESSIBILITY.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
