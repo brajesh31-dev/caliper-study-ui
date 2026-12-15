@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-zero-correction",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Zero Correction by Caliper Study UI",
+  "exports": "./zero-correction.js",
+  "files": [
+    "zero-correction.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
