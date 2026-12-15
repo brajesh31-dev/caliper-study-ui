@@ -1,0 +1,77 @@
+import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {mkdir,readFile} from 'node:fs/promises';
+import {join,resolve,sep} from 'node:path';
+import assert from 'node:assert/strict';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const root=resolve('dist');
+const server=createServer(async(req,res)=>{
+ try{
+  const route=new URL(req.url,'http://127.0.0.1').pathname;
+  const file=resolve(root,'.'+route+(route.endsWith('/')?'index.html':''));
+  if(!file.startsWith(root+sep))return res.writeHead(404).end();
+  const ext=file.split('.').at(-1);
+  res.setHeader('Content-Type',({html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml'})[ext]||'text/plain');
+  res.end(await readFile(file));
+ }catch{res.writeHead(404).end()}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const proof=process.env.PROJECT_EVIDENCE;
+if(proof)await mkdir(proof,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']});
+const errors=[];
+
+try{
+ const p=await browser.newPage({viewport:{width:1240,height:980}});p.on('pageerror',e=>errors.push(String(e)));
+ assert.equal((await p.goto(base+'/')).status(),200);
+ assert.deepEqual(await (await p.request.get(base+'/version.json')).json(),{version:'1.0.0',sha:process.env.GITHUB_SHA??null});
+ const jaw=p.locator('caliper-comparator'),act=jaw.getByRole('textbox',{name:'Actual'}),button=jaw.getByRole('button',{name:'Clamp and record result'});
+ await act.fill('24.051');assert.match(await jaw.getByRole('status').textContent(),/Outside band/);
+ await act.fill('23.950');assert.match(await jaw.getByRole('status').textContent(),/Within band/);
+ await act.fill('23.949');assert.match(await jaw.getByRole('status').textContent(),/Outside band/);
+ await act.fill('invalid');assert.equal(await button.isDisabled(),true);
+ await act.fill('24.050');assert.match(await jaw.getByRole('status').textContent(),/Within band/);
+ assert.equal(await jaw.evaluate(e=>e.value),null);
+ await button.press('Enter');
+ const motion=await jaw.evaluate(async e=>{
+  const drive=e.shadowRoot.querySelector('.drive');const clamp=drive.getAnimations().find(a=>a.animationName==='seat');
+  if(!clamp)throw Error('Clamp animation not found');
+  clamp.pause();await clamp.ready;
+  const result=[0,132,376,488,660].map(t=>{clamp.currentTime=t;return new DOMMatrix(getComputedStyle(drive).transform).m41});clamp.currentTime=376;return result;
+ });
+ assert.ok(Math.abs(motion[0])<.02&&motion[1]>12&&motion[2]<-6&&motion[3]>1.5&&Math.abs(motion[4])<.02,JSON.stringify(motion));
+ assert.deepEqual(await jaw.evaluate(e=>e.value),{nominal:24000,actual:24050,tolerance:50,deviation:50,within:true});
+ if(proof)await p.screenshot({path:join(proof,'jaw-contact.png'),fullPage:true});
+ const conv=p.locator('caliper-conversion'),amount=conv.getByRole('textbox',{name:'Input dimension'}),unit=conv.getByRole('combobox',{name:'Input unit'});
+ assert.match(await conv.getByRole('status').textContent(),/Exact: 1 in.*1\.0000/);
+ await amount.fill('1');assert.match(await conv.getByRole('status').textContent(),/Exact: 5\/127 in.*0\.0394/);
+ await unit.press('ArrowDown');assert.match(await conv.getByRole('status').textContent(),/Exact: 127\/5 mm.*25\.4000/);
+ const reg=p.locator('caliper-register'),name=reg.getByRole('textbox',{name:'Dimension name'}),size=reg.getByRole('textbox',{name:'Millimeters'});
+ await name.fill('Pin');await size.fill('3.025');await size.press('Enter');
+ await name.fill('pin');await size.fill('3');await size.press('Enter');
+ assert.equal((await reg.evaluate(e=>e.value)).length,1);
+ await reg.getByRole('button',{name:'Edit Pin'}).click();await name.fill('Pin A');await name.press('Escape');
+ assert.deepEqual(await reg.evaluate(e=>e.value),[{id:1,label:'Pin',size:'3.025'}]);
+ await reg.getByRole('button',{name:'Edit Pin'}).click();await name.fill('Pin A');await name.press('Enter');
+ assert.deepEqual(await reg.evaluate(e=>e.value),[{id:1,label:'Pin A',size:'3.025'}]);
+ await reg.getByRole('button',{name:'Undo last change'}).press('Enter');assert.equal((await reg.evaluate(e=>e.value))[0].label,'Pin');
+ await reg.getByRole('button',{name:'Remove Pin'}).click();assert.deepEqual(await reg.evaluate(e=>e.value),[]);
+ await reg.getByRole('button',{name:'Undo last change'}).click();assert.equal((await reg.evaluate(e=>e.value))[0].id,1);
+ for(const [route,tag] of [['comparator','caliper-comparator'],['conversion','caliper-conversion'],['register','caliper-register']]){
+  assert.equal((await p.goto(base+'/'+route+'/')).status(),200);await p.locator(tag).locator('h2').waitFor();
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('main > *')].filter(e=>e.tagName.includes('-')).map(e=>e.localName)),[tag]);
+  if(proof)await p.screenshot({path:join(proof,route+'-desktop.png'),fullPage:true});
+ }
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ const m=await ctx.newPage();m.on('pageerror',e=>errors.push(String(e)));await m.goto(base+'/');
+ const mj=m.locator('caliper-comparator'),ma=mj.getByRole('textbox',{name:'Actual'});
+ await ma.tap();await ma.fill('24.100');await mj.getByRole('button',{name:'Clamp and record result'}).tap();
+ assert.equal((await mj.evaluate(e=>e.value)).within,false);assert.equal(await mj.locator('svg').getAttribute('data-stage'),'rest');
+ assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
+ const mr=m.locator('caliper-register');await mr.getByRole('textbox',{name:'Dimension name'}).fill('Touch pin');await mr.getByRole('textbox',{name:'Millimeters'}).fill('2.55');await mr.getByRole('button',{name:'Add dimension'}).tap();
+ assert.equal((await mr.evaluate(e=>e.value))[0].id,1);
+ if(proof)await m.screenshot({path:join(proof,'gallery-mobile-reduced.png'),fullPage:true});
+ await ctx.close();assert.deepEqual(errors,[]);
+ console.log('Chromium verified four built routes, exact math boundaries and register operations, real jaw frames, native keyboard and 390px touch/reduced.');
+}finally{await browser.close();server.close()}
