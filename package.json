@@ -9,19 +9,33 @@
     ".": "./caliper-study-ui.js",
     "./comparator": "./comparator/comparator.js",
     "./conversion": "./conversion/conversion.js",
-    "./register": "./register/register.js"
+    "./register": "./register/register.js",
+    "./batch-gauge": "./batch-gauge/batch-gauge.js",
+    "./repeatability": "./repeatability/repeatability.js",
+    "./stack-limits": "./stack-limits/stack-limits.js",
+    "./shim-stack": "./shim-stack/shim-stack.js",
+    "./pin-gauge": "./pin-gauge/pin-gauge.js",
+    "./zero-correction": "./zero-correction/zero-correction.js",
+    "./pattern-spacing": "./pattern-spacing/pattern-spacing.js"
   },
   "files": [
     "caliper-study-ui.js",
     "comparator/comparator.js",
     "conversion/conversion.js",
     "register/register.js",
+    "batch-gauge/batch-gauge.js",
+    "repeatability/repeatability.js",
+    "stack-limits/stack-limits.js",
+    "shim-stack/shim-stack.js",
+    "pin-gauge/pin-gauge.js",
+    "zero-correction/zero-correction.js",
+    "pattern-spacing/pattern-spacing.js",
     "LICENSE",
     "NOTICE",
     "README.md"
   ],
   "scripts": {
-    "test": "node --test tests/package.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/chromium.mjs",
     "build": "node tools/build.mjs"
   },
