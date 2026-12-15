@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a demo, import, or behavior failure
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional readings. Do not include credentials, private drawings, or personal data.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Which gallery URL, standalone route, or package version shows the problem?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or workflow
+      description: "Describe the smallest path to reproduce it with fictional data. Include browser, viewport, and input method."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: "What happened and what should happen instead? Note whether it only occurs on Pages or from an archive."
+    validations:
+      required: true
