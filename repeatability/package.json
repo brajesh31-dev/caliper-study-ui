@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-repeatability",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Repeatability by Caliper Study UI",
+  "exports": "./repeatability.js",
+  "files": [
+    "repeatability.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
