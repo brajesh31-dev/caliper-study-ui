@@ -1,0 +1,28 @@
+name: Feature request
+description: Describe a missing task, not just a visual effect
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional readings. Do not include credentials, private drawings, or personal data.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Who would use this, and at what point in their workflow?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or workflow
+      description: "Which current instrument is closest? Explain why combining existing controls isn't enough."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: "Describe how the feature should work without animation and what successful output looks like."
+    validations:
+      required: true
