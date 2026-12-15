@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/caliper-study-ui-comparator",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Jaw study by Caliper Study UI",
+  "exports": "./comparator.js",
+  "files": [
+    "comparator.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/caliper-study-ui.git"
+  },
+  "sideEffects": true
+}
