@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caliper Study · Host recording example</title>
+<style>
+:root { color-scheme: light; font: 1rem/1.6 system-ui, sans-serif; background: #f6f1e7; color: #162a35; }
+body { margin: 0 auto; padding: 1.25rem; max-width: 50rem; }
+h1 { line-height: 1.14; margin-block: .5rem; }
+a { color: #214e66; }
+.status { padding: .8rem 1rem; background: #fffaf0; border: 1px solid #b98e52; border-radius: .4rem; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html">Caliper Study gallery</a> · <a href="../../docs/API.md">Component API</a></p>
+<h1>Record a batch in a host page</h1>
+<p>Use the fictional batch below. Edit the inputs and confirm that the host result does not change until you choose <strong>Record result</strong>. An invalid draft or reset will not erase the recorded result.</p>
+<caliper-batch-gauge></caliper-batch-gauge>
+<p class="status" role="status" id="record">No batch recorded by the host.</p>
+<p>This example does not send or persist measurements. It displays one summary using the element's composed event.</p>
+</main>
+<script type="module">
+import '../../batch-gauge/batch-gauge.js';
+const result = document.querySelector('#record');
+document.querySelector('main').addEventListener('caliper-record', event => {
+  const { passed, failed } = event.detail;
+  result.textContent = `Recorded: ${passed} within tolerance; ${failed} outside.`;
+});
+</script>
+</body>
+</html>
